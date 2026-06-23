@@ -1,0 +1,107 @@
+﻿import numpy as np
+import matplotlib.pyplot as plt
+from google.colab import files
+import re
+
+IMG_W = 320
+IMG_H = 240
+PIXELS = IMG_W * IMG_H
+
+# --------------------------------------
+# C header에서 uint8_t 배열만 정확히 파싱
+# --------------------------------------
+def load_c_header_array(filename):
+    with open(filename, 'r') as f:
+        text = f.read()
+
+    # 중괄호 { ... } 안의 내용만 추출
+    match = re.search(r'\{([\s\S]*?)\}', text)
+    if not match:
+        raise ValueError(f"{filename}: 배열 데이터 영역을 찾을 수 없음")
+
+    array_text = match.group(1)
+
+    # 쉼표로 분리된 숫자만 추출
+    numbers = [int(x) for x in array_text.split(',') if x.strip() != '']
+
+    assert len(numbers) == PIXELS, \
+        f"{filename}: 픽셀 수 오류 ({len(numbers)} / {PIXELS})"
+
+    return np.array(numbers, dtype=np.uint8).reshape((IMG_H, IMG_W))
+
+# --------------------------------------
+# 1️⃣ 사용자 직접 업로드
+# --------------------------------------
+print("📤 cur_data.h, ref_data.h, recon.h 파일을 업로드하세요")
+uploaded = files.upload()
+
+# --------------------------------------
+# 2️⃣ 파일 자동 인식
+# --------------------------------------
+cur_file = ref_file = recon_file = None
+
+for fname in uploaded.keys():
+    lname = fname.lower()
+    if "cur" in lname:
+        cur_file = fname
+    elif "ref" in lname:
+        ref_file = fname
+    elif "recon" in lname:
+        recon_file = fname
+
+assert cur_file and ref_file and recon_file, \
+    "❌ cur / ref / recon 헤더 파일을 모두 업로드해야 합니다."
+
+print("✅ 업로드된 파일")
+print(" - cur  :", cur_file)
+print(" - ref  :", ref_file)
+print(" - recon:", recon_file)
+
+# --------------------------------------
+# 3️⃣ 데이터 로드
+# --------------------------------------
+cur_img   = load_c_header_array(cur_file)
+ref_img   = load_c_header_array(ref_file)
+recon_img = load_c_header_array(recon_file)
+
+# --------------------------------------
+# 4️⃣ 차이 계산
+# --------------------------------------
+diff_img = np.abs(cur_img.astype(np.int16) - recon_img.astype(np.int16))
+
+# --------------------------------------
+# 5️⃣ 시각화
+# --------------------------------------
+plt.figure(figsize=(16, 8))
+
+plt.subplot(2,2,1)
+plt.title("Original (cur)")
+plt.imshow(cur_img, cmap="gray")
+plt.axis("off")
+
+plt.subplot(2,2,2)
+plt.title("Reference (ref)")
+plt.imshow(ref_img, cmap="gray")
+plt.axis("off")
+
+plt.subplot(2,2,3)
+plt.title("Reconstructed (recon)")
+plt.imshow(recon_img, cmap="gray")
+plt.axis("off")
+
+plt.subplot(2,2,4)
+plt.title("|cur - recon| (Difference)")
+plt.imshow(diff_img, cmap="hot")
+plt.colorbar()
+plt.axis("off")
+
+plt.tight_layout()
+plt.show()
+
+# --------------------------------------
+# 6️⃣ 통계 출력
+# --------------------------------------
+print("\n==== Diff Statistics ====")
+print("Max diff       :", diff_img.max())
+print("Mean diff      :", diff_img.mean())
+print("Non-zero pixels:", np.count_nonzero(diff_img))

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<autopilotfilemapping:AutoPilotFileMapping xmlns:autopilotfilemapping="www.autoesl.com/autopilotfilemapping">
+  <source>
+    <originFiles name="finn_weights.h" path="C:\embedded_team_project\motion_estimation_ip\finn_npu_hls\finn_weights.h"/>
+    <originFiles name="finn_npu.hpp" path="C:\embedded_team_project\motion_estimation_ip\finn_npu_hls\finn_npu.hpp"/>
+    <originFiles name="finn_npu.cpp" path="C:\embedded_team_project\motion_estimation_ip\finn_npu_hls\finn_npu.cpp"/>
+  </source>
+  <testbench>
+    <originFiles name="finn_npu_tb.cpp" path="C:\embedded_team_project\motion_estimation_ip\finn_npu_hls\finn_npu_tb.cpp"/>
+  </testbench>
+</autopilotfilemapping:AutoPilotFileMapping>

@@ -1,0 +1,91 @@
+{
+	"version": "1.0",
+	"modules": {
+		"motion_estimation_top": {
+			"proto_instances": {
+				"/AESL_inst_motion_estimation_top_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst_n"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_motion_estimation_dataflow_fu_88/grp_motion_estimation_dataflow_fu_88_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_motion_estimation_dataflow_fu_88/motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_U0/grp_full_search_fu_335/grp_compute_block_sad_fu_134/grp_compute_block_sad_Pipeline_VITIS_LOOP_38_1_VITIS_LOOP_39_2_fu_108/grp_compute_block_sad_Pipeline_VITIS_LOOP_38_1_VITIS_LOOP_39_2_fu_108_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_motion_estimation_dataflow_fu_88/motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_U0/grp_full_search_fu_335/grp_compute_block_sad_fu_134/grp_compute_block_sad_fu_134_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_motion_estimation_dataflow_fu_88/motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_U0/grp_full_search_fu_335/grp_full_search_fu_335_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_motion_estimation_dataflow_fu_88/motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_U0/grp_load_current_block_fu_271/grp_load_current_block_fu_271_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_motion_estimation_dataflow_fu_88/motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_U0/grp_load_search_window_fu_299/grp_load_search_window_fu_299_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_motion_estimation_dataflow_fu_88/motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_U0/motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_U0_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_CONTINUE": { "actual": "ap_continue"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,222 @@
+#include <stdio.h>
+#include "xparameters.h"
+#include "xil_io.h"
+#include "xil_printf.h"
+#include "xil_cache.h"
+#include "xaxidma.h"
+#include <unistd.h>     // FIXED: usleep() 지원
+#include <string.h>
+
+// ================================================
+// Motion Estimation Control Base Address
+// ================================================
+#define ME_BASE   XPAR_MOTION_ESTIMATION_TOP_0_S_AXI_CTRL_BASEADDR
+
+// 레지스터 오프셋 정의
+#define ME_AP_CTRL          0x00
+#define ME_CTRL_REGS_I_0    0x10
+#define ME_CTRL_REGS_I_1    0x14
+#define ME_CTRL_REGS_I_2    0x18
+#define ME_CTRL_REGS_I_CTRL 0x1C
+#define ME_CTRL_REGS_O_0    0x24
+#define ME_CTRL_REGS_O_1    0x28
+#define ME_CTRL_REGS_O_2    0x2C
+#define ME_CTRL_REGS_O_CTRL 0x30
+
+// ap_ctrl 비트 마스크
+#define ME_AP_START  (1 << 0)
+#define ME_AP_DONE   (1 << 1)
+#define ME_AP_IDLE   (1 << 2)
+#define ME_AP_READY  (1 << 3)
+
+// ctrl_regs_i 비트 마스크
+#define ME_START     (1 << 0)
+#define ME_RESET     (1 << 1)
+
+// ================================================
+// DMA IDs
+// ================================================
+#define DMA_CUR_ID   XPAR_AXI_DMA_CUR_DEVICE_ID
+#define DMA_REF_ID   XPAR_AXI_DMA_REF_DEVICE_ID
+#define DMA_OUT_ID   XPAR_AXI_DMA_CUR_DEVICE_ID   // 원본 내부 구조 유지
+
+// ================================================
+// Image sizes
+// ================================================
+#define IMG_W 320
+#define IMG_H 240
+#define PIXELS (IMG_W * IMG_H)
+
+#define OUT_BLOCKS 300
+#define OUT_SIZE   (OUT_BLOCKS * 4)
+
+// ================================================
+static uint8_t cur_data[PIXELS];
+static uint8_t ref_data[PIXELS];
+static uint32_t result_buf[OUT_BLOCKS];
+
+XAxiDma DmaCur, DmaRef, DmaOut;
+
+// ================================================
+// DMA Status Debug Print
+// ================================================
+void print_dma_status(XAxiDma *dma, const char *name)
+{
+    u32 mm2s_sr = XAxiDma_ReadReg(dma->RegBase,
+                                  XAXIDMA_TX_OFFSET + XAXIDMA_SR_OFFSET);
+
+    u32 s2mm_sr = XAxiDma_ReadReg(dma->RegBase,
+                                  XAXIDMA_RX_OFFSET + XAXIDMA_SR_OFFSET); // FIXED
+
+    xil_printf("\n[%s]\n", name);
+    xil_printf("  MM2S_SR = 0x%08X\n", mm2s_sr);
+    xil_printf("  S2MM_SR = 0x%08X\n", s2mm_sr);
+
+    if (mm2s_sr & XAXIDMA_IRQ_IOC_MASK)   xil_printf("  MM2S IOC IRQ\n");
+    if (mm2s_sr & XAXIDMA_IRQ_DELAY_MASK) xil_printf("  MM2S DLY IRQ\n");
+    if (mm2s_sr & XAXIDMA_IRQ_ERROR_MASK) xil_printf("  MM2S ERROR!\n");
+
+    if (s2mm_sr & XAXIDMA_IRQ_IOC_MASK)   xil_printf("  S2MM IOC IRQ\n");
+    if (s2mm_sr & XAXIDMA_IRQ_DELAY_MASK) xil_printf("  S2MM DLY IRQ\n");
+    if (s2mm_sr & XAXIDMA_IRQ_ERROR_MASK) xil_printf("  S2MM ERROR!\n");
+}
+
+// ================================================
+// DMA Init
+// ================================================
+int init_dma(XAxiDma *dma, int id)
+{
+    XAxiDma_Config *cfg = XAxiDma_LookupConfig(id);
+    if (!cfg) {
+        xil_printf("DMA config lookup failed for ID %d\n", id);
+        return XST_FAILURE;
+    }
+
+    if (XAxiDma_CfgInitialize(dma, cfg) != XST_SUCCESS) {
+        xil_printf("DMA config initialize failed for ID %d\n", id);
+        return XST_FAILURE;
+    }
+
+    XAxiDma_Reset(dma);
+    while (!XAxiDma_ResetIsDone(dma)) {}
+
+    return XST_SUCCESS;
+}
+
+// ================================================
+// Motion Estimation IP 제어
+// ================================================
+void me_reset(void)
+{
+    Xil_Out32(ME_BASE + ME_CTRL_REGS_I_0, ME_RESET);
+    usleep(100);      // FIXED
+    Xil_Out32(ME_BASE + ME_CTRL_REGS_I_0, 0x0);
+    usleep(100);      // FIXED
+}
+
+void me_start(uint32_t block_count)
+{
+    Xil_Out32(ME_BASE + ME_CTRL_REGS_I_0, ME_START);
+    Xil_Out32(ME_BASE + ME_CTRL_REGS_I_2, block_count);
+    Xil_Out32(ME_BASE + ME_AP_CTRL, ME_AP_START);
+}
+
+int me_is_done(void)
+{
+    uint32_t ap_ctrl = Xil_In32(ME_BASE + ME_AP_CTRL);
+    return (ap_ctrl & ME_AP_DONE) != 0;
+}
+
+int me_is_idle(void)
+{
+    uint32_t ap_ctrl = Xil_In32(ME_BASE + ME_AP_CTRL);
+    return (ap_ctrl & ME_AP_IDLE) != 0;
+}
+
+uint32_t me_get_block_count(void)
+{
+    return Xil_In32(ME_BASE + ME_CTRL_REGS_O_0);
+}
+
+// ================================================
+// MAIN
+// ================================================
+int main()
+{
+    xil_printf("\n==== Motion Estimation 320p DMA START ====\n");
+
+    // test frame
+    for (int i = 0; i < PIXELS; i++) {
+        cur_data[i] = 100;
+        ref_data[i] = 120;
+    }
+
+    Xil_DCacheFlushRange((UINTPTR)cur_data, PIXELS);
+    Xil_DCacheFlushRange((UINTPTR)ref_data, PIXELS);
+    Xil_DCacheInvalidateRange((UINTPTR)result_buf, OUT_SIZE);
+
+    xil_printf("Initializing DMA...\n");
+    if (init_dma(&DmaCur, DMA_CUR_ID)) return -1;
+    if (init_dma(&DmaRef, DMA_REF_ID)) return -1;
+    if (init_dma(&DmaOut, DMA_OUT_ID)) return -1;
+
+    xil_printf("DMA init complete.\n");
+
+    print_dma_status(&DmaCur, "DMA_CUR initial");
+    print_dma_status(&DmaRef, "DMA_REF initial");
+    print_dma_status(&DmaOut, "DMA_OUT initial");
+
+    xil_printf("Resetting Motion Estimation IP...\n");
+    me_reset();
+
+    xil_printf("Starting OUT DMA (S2MM)...\n");
+    if (XAxiDma_SimpleTransfer(&DmaOut, (UINTPTR)result_buf, OUT_SIZE,
+                               XAXIDMA_DEVICE_TO_DMA) != XST_SUCCESS) {
+        xil_printf("OUT S2MM FAILED\n");
+        return -1;
+    }
+
+    xil_printf("Starting CUR DMA (MM2S)...\n");
+    if (XAxiDma_SimpleTransfer(&DmaCur, (UINTPTR)cur_data, PIXELS,
+                               XAXIDMA_DMA_TO_DEVICE) != XST_SUCCESS) {
+        xil_printf("CUR MM2S FAILED\n");
+        return -1;
+    }
+
+    xil_printf("Starting REF DMA (MM2S)...\n");
+    if (XAxiDma_SimpleTransfer(&DmaRef, (UINTPTR)ref_data, PIXELS,
+                               XAXIDMA_DMA_TO_DEVICE) != XST_SUCCESS) {
+        xil_printf("REF MM2S FAILED\n");
+        return -1;
+    }
+
+    xil_printf("All MM2S + S2MM Started.\n");
+
+    print_dma_status(&DmaCur, "DMA_CUR running");
+    print_dma_status(&DmaRef, "DMA_REF running");
+    print_dma_status(&DmaOut, "DMA_OUT running");
+
+    xil_printf("Starting Motion Estimation IP...\n");
+    me_start(OUT_BLOCKS);
+
+    xil_printf("Waiting for Motion Estimation completion...\n");
+    while (!me_is_done()) {}
+
+    xil_printf("Motion Estimation DONE!\n\n");
+
+    print_dma_status(&DmaCur, "DMA_CUR final");
+    print_dma_status(&DmaRef, "DMA_REF final");
+    print_dma_status(&DmaOut, "DMA_OUT final");
+
+    Xil_DCacheInvalidateRange((UINTPTR)result_buf, OUT_SIZE);
+
+    xil_printf("Block Count = %d\n", me_get_block_count());
+
+    xil_printf("\nFirst 10 results:\n");
+    for (int i = 0; i < 10; i++)
+        xil_printf("Result[%d] = 0x%08X\n", i, result_buf[i]);
+
+    xil_printf("\n==== Motion Estimation Complete ====\n");
+
+    return 0;
+}

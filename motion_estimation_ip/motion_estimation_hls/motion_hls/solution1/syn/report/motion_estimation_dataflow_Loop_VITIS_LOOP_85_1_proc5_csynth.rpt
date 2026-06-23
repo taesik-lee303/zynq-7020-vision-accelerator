@@ -1,0 +1,351 @@
+
+
+================================================================
+== Vitis HLS Report for 'motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5'
+================================================================
+* Date:           Wed Dec 17 17:33:37 2025
+
+* Version:        2021.2 (Build 3367213 on Tue Oct 19 02:48:09 MDT 2021)
+* Project:        motion_hls
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.139 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+---------+---------+---------+
+    |  Latency (cycles) |   Latency (absolute)  |      Interval     | Pipeline|
+    |   min   |   max   |    min    |    max    |   min   |   max   |   Type  |
+    +---------+---------+-----------+-----------+---------+---------+---------+
+    |  6595532|  6595532|  65.955 ms|  65.955 ms|  6595532|  6595532|       no|
+    +---------+---------+-----------+-----------+---------+---------+---------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------------------+--------------------+---------+---------+----------+----------+-------+-------+---------+
+        |                               |                    |  Latency (cycles) |  Latency (absolute) |    Interval   | Pipeline|
+        |            Instance           |       Module       |   min   |   max   |    min   |    max   |  min  |  max  |   Type  |
+        +-------------------------------+--------------------+---------+---------+----------+----------+-------+-------+---------+
+        |grp_load_current_block_fu_271  |load_current_block  |      258|      258|  2.580 us|  2.580 us|    258|    258|       no|
+        |grp_load_search_window_fu_299  |load_search_window  |      578|      578|  5.780 us|  5.780 us|    578|    578|       no|
+        |grp_full_search_fu_335         |full_search         |    21403|    21403|  0.214 ms|  0.214 ms|  21403|  21403|       no|
+        +-------------------------------+--------------------+---------+---------+----------+----------+-------+-------+---------+
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_85_1   |  6595530|  6595530|    439702|          -|          -|    15|        no|
+        | + VITIS_LOOP_86_2  |   439700|   439700|     21985|          -|          -|    20|        no|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     79|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|     192|    937|    -|
+|Memory           |        0|    -|     640|    104|    0|
+|Multiplexer      |        -|    -|       -|   1576|    -|
+|Register         |        -|    -|      47|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|     879|   2696|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|      5|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------------+--------------------+---------+----+-----+-----+-----+
+    |            Instance           |       Module       | BRAM_18K| DSP|  FF | LUT | URAM|
+    +-------------------------------+--------------------+---------+----+-----+-----+-----+
+    |grp_full_search_fu_335         |full_search         |        0|   0|  149|  645|    0|
+    |grp_load_current_block_fu_271  |load_current_block  |        0|   0|   21|  147|    0|
+    |grp_load_search_window_fu_299  |load_search_window  |        0|   0|   22|  145|    0|
+    +-------------------------------+--------------------+---------+----+-----+-----+-----+
+    |Total                          |                    |        0|   0|  192|  937|    0|
+    +-------------------------------+--------------------+---------+----+-----+-----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +-------------------+----------------------------------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |       Memory      |                                      Module                                      | BRAM_18K| FF | LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +-------------------+----------------------------------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |cur_block_V_U      |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_1_U    |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_2_U    |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_3_U    |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_4_U    |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_5_U    |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_6_U    |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_7_U    |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_8_U    |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_9_U    |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_10_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_11_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_12_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_13_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_14_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |cur_block_V_15_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_cur_block_V_RAM_AUTO_1R1W   |        0|  16|   2|    0|    16|    8|     1|          128|
+    |ref_window_V_U     |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_1_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_2_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_3_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_4_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_5_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_6_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_7_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_8_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_9_U   |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_10_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_11_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_12_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_13_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_14_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_15_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_16_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_17_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_18_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_19_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_20_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_21_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_22_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    |ref_window_V_23_U  |motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5_ref_window_V_RAM_AUTO_1qcK  |        0|  16|   3|    0|    24|    8|     1|          192|
+    +-------------------+----------------------------------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |Total              |                                                                                  |        0| 640| 104|    0|   832|  320|    40|         6656|
+    +-------------------+----------------------------------------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------------------+----------+----+---+----+------------+------------+
+    |          Variable Name          | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------------------+----------+----+---+----+------------+------------+
+    |bx_1_fu_411_p2                   |         +|   0|  0|  14|           9|           5|
+    |by_1_fu_393_p2                   |         +|   0|  0|  15|           8|           5|
+    |out_pkt_last_V_fu_423_p2         |       and|   0|  0|   2|           1|           1|
+    |cmp35_i_i_fu_399_p2              |      icmp|   0|  0|  11|           8|           6|
+    |icmp_ln103_fu_417_p2             |      icmp|   0|  0|  11|           9|           9|
+    |icmp_ln85_fu_387_p2              |      icmp|   0|  0|  11|           8|           6|
+    |icmp_ln86_fu_405_p2              |      icmp|   0|  0|  11|           9|           9|
+    |ap_block_state1                  |        or|   0|  0|   2|           1|           1|
+    |ap_block_state4_on_subcall_done  |        or|   0|  0|   2|           1|           1|
+    +---------------------------------+----------+----+---+----+------------+------------+
+    |Total                            |          |   0|  0|  79|          54|          43|
+    +---------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------+----+-----------+-----+-----------+
+    |           Name           | LUT| Input Size| Bits| Total Bits|
+    +--------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                 |  42|          8|    1|          8|
+    |ap_done                   |   9|          2|    1|          2|
+    |bx_reg_260                |   9|          2|    9|         18|
+    |by_fu_78                  |   9|          2|    8|         16|
+    |cur_block_V_10_address0   |  14|          3|    4|         12|
+    |cur_block_V_10_ce0        |  14|          3|    1|          3|
+    |cur_block_V_10_we0        |   9|          2|    1|          2|
+    |cur_block_V_11_address0   |  14|          3|    4|         12|
+    |cur_block_V_11_ce0        |  14|          3|    1|          3|
+    |cur_block_V_11_we0        |   9|          2|    1|          2|
+    |cur_block_V_12_address0   |  14|          3|    4|         12|
+    |cur_block_V_12_ce0        |  14|          3|    1|          3|
+    |cur_block_V_12_we0        |   9|          2|    1|          2|
+    |cur_block_V_13_address0   |  14|          3|    4|         12|
+    |cur_block_V_13_ce0        |  14|          3|    1|          3|
+    |cur_block_V_13_we0        |   9|          2|    1|          2|
+    |cur_block_V_14_address0   |  14|          3|    4|         12|
+    |cur_block_V_14_ce0        |  14|          3|    1|          3|
+    |cur_block_V_14_we0        |   9|          2|    1|          2|
+    |cur_block_V_15_address0   |  14|          3|    4|         12|
+    |cur_block_V_15_ce0        |  14|          3|    1|          3|
+    |cur_block_V_15_we0        |   9|          2|    1|          2|
+    |cur_block_V_1_address0    |  14|          3|    4|         12|
+    |cur_block_V_1_ce0         |  14|          3|    1|          3|
+    |cur_block_V_1_we0         |   9|          2|    1|          2|
+    |cur_block_V_2_address0    |  14|          3|    4|         12|
+    |cur_block_V_2_ce0         |  14|          3|    1|          3|
+    |cur_block_V_2_we0         |   9|          2|    1|          2|
+    |cur_block_V_3_address0    |  14|          3|    4|         12|
+    |cur_block_V_3_ce0         |  14|          3|    1|          3|
+    |cur_block_V_3_we0         |   9|          2|    1|          2|
+    |cur_block_V_4_address0    |  14|          3|    4|         12|
+    |cur_block_V_4_ce0         |  14|          3|    1|          3|
+    |cur_block_V_4_we0         |   9|          2|    1|          2|
+    |cur_block_V_5_address0    |  14|          3|    4|         12|
+    |cur_block_V_5_ce0         |  14|          3|    1|          3|
+    |cur_block_V_5_we0         |   9|          2|    1|          2|
+    |cur_block_V_6_address0    |  14|          3|    4|         12|
+    |cur_block_V_6_ce0         |  14|          3|    1|          3|
+    |cur_block_V_6_we0         |   9|          2|    1|          2|
+    |cur_block_V_7_address0    |  14|          3|    4|         12|
+    |cur_block_V_7_ce0         |  14|          3|    1|          3|
+    |cur_block_V_7_we0         |   9|          2|    1|          2|
+    |cur_block_V_8_address0    |  14|          3|    4|         12|
+    |cur_block_V_8_ce0         |  14|          3|    1|          3|
+    |cur_block_V_8_we0         |   9|          2|    1|          2|
+    |cur_block_V_9_address0    |  14|          3|    4|         12|
+    |cur_block_V_9_ce0         |  14|          3|    1|          3|
+    |cur_block_V_9_we0         |   9|          2|    1|          2|
+    |cur_block_V_address0      |  14|          3|    4|         12|
+    |cur_block_V_ce0           |  14|          3|    1|          3|
+    |cur_block_V_we0           |   9|          2|    1|          2|
+    |cur_stream_TREADY         |   9|          2|    1|          2|
+    |ref_stream_TREADY         |   9|          2|    1|          2|
+    |ref_window_V_10_address0  |  14|          3|    5|         15|
+    |ref_window_V_10_ce0       |  14|          3|    1|          3|
+    |ref_window_V_10_we0       |   9|          2|    1|          2|
+    |ref_window_V_11_address0  |  14|          3|    5|         15|
+    |ref_window_V_11_ce0       |  14|          3|    1|          3|
+    |ref_window_V_11_we0       |   9|          2|    1|          2|
+    |ref_window_V_12_address0  |  14|          3|    5|         15|
+    |ref_window_V_12_ce0       |  14|          3|    1|          3|
+    |ref_window_V_12_we0       |   9|          2|    1|          2|
+    |ref_window_V_13_address0  |  14|          3|    5|         15|
+    |ref_window_V_13_ce0       |  14|          3|    1|          3|
+    |ref_window_V_13_we0       |   9|          2|    1|          2|
+    |ref_window_V_14_address0  |  14|          3|    5|         15|
+    |ref_window_V_14_ce0       |  14|          3|    1|          3|
+    |ref_window_V_14_we0       |   9|          2|    1|          2|
+    |ref_window_V_15_address0  |  14|          3|    5|         15|
+    |ref_window_V_15_ce0       |  14|          3|    1|          3|
+    |ref_window_V_15_we0       |   9|          2|    1|          2|
+    |ref_window_V_16_address0  |  14|          3|    5|         15|
+    |ref_window_V_16_ce0       |  14|          3|    1|          3|
+    |ref_window_V_16_we0       |   9|          2|    1|          2|
+    |ref_window_V_17_address0  |  14|          3|    5|         15|
+    |ref_window_V_17_ce0       |  14|          3|    1|          3|
+    |ref_window_V_17_we0       |   9|          2|    1|          2|
+    |ref_window_V_18_address0  |  14|          3|    5|         15|
+    |ref_window_V_18_ce0       |  14|          3|    1|          3|
+    |ref_window_V_18_we0       |   9|          2|    1|          2|
+    |ref_window_V_19_address0  |  14|          3|    5|         15|
+    |ref_window_V_19_ce0       |  14|          3|    1|          3|
+    |ref_window_V_19_we0       |   9|          2|    1|          2|
+    |ref_window_V_1_address0   |  14|          3|    5|         15|
+    |ref_window_V_1_ce0        |  14|          3|    1|          3|
+    |ref_window_V_1_we0        |   9|          2|    1|          2|
+    |ref_window_V_20_address0  |  14|          3|    5|         15|
+    |ref_window_V_20_ce0       |  14|          3|    1|          3|
+    |ref_window_V_20_we0       |   9|          2|    1|          2|
+    |ref_window_V_21_address0  |  14|          3|    5|         15|
+    |ref_window_V_21_ce0       |  14|          3|    1|          3|
+    |ref_window_V_21_we0       |   9|          2|    1|          2|
+    |ref_window_V_22_address0  |  14|          3|    5|         15|
+    |ref_window_V_22_ce0       |  14|          3|    1|          3|
+    |ref_window_V_22_we0       |   9|          2|    1|          2|
+    |ref_window_V_23_address0  |  14|          3|    5|         15|
+    |ref_window_V_23_ce0       |  14|          3|    1|          3|
+    |ref_window_V_23_we0       |   9|          2|    1|          2|
+    |ref_window_V_2_address0   |  14|          3|    5|         15|
+    |ref_window_V_2_ce0        |  14|          3|    1|          3|
+    |ref_window_V_2_we0        |   9|          2|    1|          2|
+    |ref_window_V_3_address0   |  14|          3|    5|         15|
+    |ref_window_V_3_ce0        |  14|          3|    1|          3|
+    |ref_window_V_3_we0        |   9|          2|    1|          2|
+    |ref_window_V_4_address0   |  14|          3|    5|         15|
+    |ref_window_V_4_ce0        |  14|          3|    1|          3|
+    |ref_window_V_4_we0        |   9|          2|    1|          2|
+    |ref_window_V_5_address0   |  14|          3|    5|         15|
+    |ref_window_V_5_ce0        |  14|          3|    1|          3|
+    |ref_window_V_5_we0        |   9|          2|    1|          2|
+    |ref_window_V_6_address0   |  14|          3|    5|         15|
+    |ref_window_V_6_ce0        |  14|          3|    1|          3|
+    |ref_window_V_6_we0        |   9|          2|    1|          2|
+    |ref_window_V_7_address0   |  14|          3|    5|         15|
+    |ref_window_V_7_ce0        |  14|          3|    1|          3|
+    |ref_window_V_7_we0        |   9|          2|    1|          2|
+    |ref_window_V_8_address0   |  14|          3|    5|         15|
+    |ref_window_V_8_ce0        |  14|          3|    1|          3|
+    |ref_window_V_8_we0        |   9|          2|    1|          2|
+    |ref_window_V_9_address0   |  14|          3|    5|         15|
+    |ref_window_V_9_ce0        |  14|          3|    1|          3|
+    |ref_window_V_9_we0        |   9|          2|    1|          2|
+    |ref_window_V_address0     |  14|          3|    5|         15|
+    |ref_window_V_ce0          |  14|          3|    1|          3|
+    |ref_window_V_we0          |   9|          2|    1|          2|
+    |res_stream_TDATA_blk_n    |   9|          2|    1|          2|
+    +--------------------------+----+-----------+-----+-----------+
+    |Total                     |1576|        340|  286|        802|
+    +--------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------------+---+----+-----+-----------+
+    |                    Name                    | FF| LUT| Bits| Const Bits|
+    +--------------------------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                                   |  7|   0|    7|          0|
+    |ap_done_reg                                 |  1|   0|    1|          0|
+    |bx_1_reg_478                                |  9|   0|    9|          0|
+    |bx_reg_260                                  |  9|   0|    9|          0|
+    |by_1_reg_465                                |  8|   0|    8|          0|
+    |by_fu_78                                    |  8|   0|    8|          0|
+    |cmp35_i_i_reg_470                           |  1|   0|    1|          0|
+    |grp_full_search_fu_335_ap_start_reg         |  1|   0|    1|          0|
+    |grp_load_current_block_fu_271_ap_start_reg  |  1|   0|    1|          0|
+    |grp_load_search_window_fu_299_ap_start_reg  |  1|   0|    1|          0|
+    |out_pkt_last_V_reg_483                      |  1|   0|    1|          0|
+    +--------------------------------------------+---+----+-----+-----------+
+    |Total                                       | 47|   0|   47|          0|
+    +--------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-------------------+-----+-----+------------+-------------------------------------------------------+--------------+
+|     RTL Ports     | Dir | Bits|  Protocol  |                     Source Object                     |    C Type    |
++-------------------+-----+-----+------------+-------------------------------------------------------+--------------+
+|ap_clk             |   in|    1|  ap_ctrl_hs|  motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5|  return value|
+|ap_rst             |   in|    1|  ap_ctrl_hs|  motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5|  return value|
+|ap_start           |   in|    1|  ap_ctrl_hs|  motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5|  return value|
+|ap_done            |  out|    1|  ap_ctrl_hs|  motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5|  return value|
+|ap_continue        |   in|    1|  ap_ctrl_hs|  motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5|  return value|
+|ap_idle            |  out|    1|  ap_ctrl_hs|  motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5|  return value|
+|ap_ready           |  out|    1|  ap_ctrl_hs|  motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5|  return value|
+|cur_stream_TDATA   |   in|    8|        axis|                                    cur_stream_V_data_V|       pointer|
+|cur_stream_TVALID  |   in|    1|        axis|                                    cur_stream_V_last_V|       pointer|
+|cur_stream_TREADY  |  out|    1|        axis|                                    cur_stream_V_last_V|       pointer|
+|cur_stream_TLAST   |   in|    1|        axis|                                    cur_stream_V_last_V|       pointer|
+|cur_stream_TKEEP   |   in|    1|        axis|                                    cur_stream_V_keep_V|       pointer|
+|cur_stream_TSTRB   |   in|    1|        axis|                                    cur_stream_V_strb_V|       pointer|
+|ref_stream_TDATA   |   in|    8|        axis|                                    ref_stream_V_data_V|       pointer|
+|ref_stream_TVALID  |   in|    1|        axis|                                    ref_stream_V_last_V|       pointer|
+|ref_stream_TREADY  |  out|    1|        axis|                                    ref_stream_V_last_V|       pointer|
+|ref_stream_TLAST   |   in|    1|        axis|                                    ref_stream_V_last_V|       pointer|
+|ref_stream_TKEEP   |   in|    1|        axis|                                    ref_stream_V_keep_V|       pointer|
+|ref_stream_TSTRB   |   in|    1|        axis|                                    ref_stream_V_strb_V|       pointer|
+|res_stream_TDATA   |  out|   32|        axis|                                    res_stream_V_data_V|       pointer|
+|res_stream_TREADY  |   in|    1|        axis|                                    res_stream_V_data_V|       pointer|
+|res_stream_TVALID  |  out|    1|        axis|                                    res_stream_V_last_V|       pointer|
+|res_stream_TLAST   |  out|    1|        axis|                                    res_stream_V_last_V|       pointer|
+|res_stream_TKEEP   |  out|    4|        axis|                                    res_stream_V_keep_V|       pointer|
+|res_stream_TSTRB   |  out|    4|        axis|                                    res_stream_V_strb_V|       pointer|
++-------------------+-----+-----+------------+-------------------------------------------------------+--------------+
+

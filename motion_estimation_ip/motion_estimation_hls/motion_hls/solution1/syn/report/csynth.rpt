@@ -1,0 +1,241 @@
+
+
+================================================================
+== Synthesis Summary Report of 'motion_estimation_top'
+================================================================
++ General Information: 
+    * Date:           Wed Dec 17 17:33:37 2025
+    * Version:        2021.2 (Build 3367213 on Tue Oct 19 02:48:09 MDT 2021)
+    * Project:        motion_hls
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg484-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-----------------------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----+-----------+-----------+-----+
+    |                                Modules                                | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |      |    |           |           |     |
+    |                                & Loops                                | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined| BRAM | DSP|     FF    |    LUT    | URAM|
+    +-----------------------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----+-----------+-----------+-----+
+    |+ motion_estimation_top                                                |     -|  0.16|  6595535|  6.596e+07|         -|  6595536|     -|        no|     -|   -|  1198 (1%)|  3441 (6%)|    -|
+    | + motion_estimation_dataflow*                                         |     -|  0.16|  6595532|  6.596e+07|         -|  6595533|     -|  dataflow|     -|   -|  879 (~0%)|  2696 (5%)|    -|
+    |  + motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5              |     -|  0.16|  6595532|  6.596e+07|         -|  6595532|     -|        no|     -|   -|  879 (~0%)|  2696 (5%)|    -|
+    |   o VITIS_LOOP_85_1                                                   |     -|  7.30|  6595530|  6.596e+07|    439702|        -|    15|        no|     -|   -|          -|          -|    -|
+    |    o VITIS_LOOP_86_2                                                  |     -|  7.30|   439700|  4.397e+06|     21985|        -|    20|        no|     -|   -|          -|          -|    -|
+    |     + load_current_block                                              |     -|  1.35|      258|  2.580e+03|         -|      258|     -|        no|     -|   -|   21 (~0%)|  147 (~0%)|    -|
+    |      o VITIS_LOOP_22_1_VITIS_LOOP_23_2                                |     -|  7.30|      256|  2.560e+03|         1|        1|   256|       yes|     -|   -|          -|          -|    -|
+    |     + load_search_window                                              |     -|  1.35|      578|  5.780e+03|         -|      578|     -|        no|     -|   -|   22 (~0%)|  145 (~0%)|    -|
+    |      o VITIS_LOOP_8_1_VITIS_LOOP_9_2                                  |     -|  7.30|      576|  5.760e+03|         1|        1|   576|       yes|     -|   -|          -|          -|    -|
+    |     + full_search                                                     |     -|  0.16|    21403|  2.140e+05|         -|    21403|     -|        no|     -|   -|  149 (~0%)|   645 (1%)|    -|
+    |      o VITIS_LOOP_61_1                                                |     -|  7.30|    21402|  2.140e+05|      2378|        -|     9|        no|     -|   -|          -|          -|    -|
+    |       o VITIS_LOOP_62_2                                               |     -|  7.30|     2376|  2.376e+04|       264|        -|     9|        no|     -|   -|          -|          -|    -|
+    |        + compute_block_sad                                            |     -|  0.20|      262|  2.620e+03|         -|      262|     -|        no|     -|   -|   90 (~0%)|  485 (~0%)|    -|
+    |         + compute_block_sad_Pipeline_VITIS_LOOP_38_1_VITIS_LOOP_39_2  |     -|  0.20|      260|  2.600e+03|         -|      260|     -|        no|     -|   -|   81 (~0%)|  452 (~0%)|    -|
+    |          o VITIS_LOOP_38_1_VITIS_LOOP_39_2                            |     -|  7.30|      258|  2.580e+03|         4|        1|   256|       yes|     -|   -|          -|          -|    -|
+    +-----------------------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+------+----+-----------+-----------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++------------+------------+---------------+--------+----------+
+| Interface  | Data Width | Address Width | Offset | Register |
++------------+------------+---------------+--------+----------+
+| s_axi_CTRL | 32         | 6             | 16     | 0        |
++------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++------------+------------------+--------+-------+--------+----------------------------------+----------------------------------------------------------+
+| Interface  | Register         | Offset | Width | Access | Description                      | Bit Fields                                               |
++------------+------------------+--------+-------+--------+----------------------------------+----------------------------------------------------------+
+| s_axi_CTRL | CTRL             | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART |
+| s_axi_CTRL | GIER             | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                 |
+| s_axi_CTRL | IP_IER           | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN 5=CHAN2_INT_EN             |
+| s_axi_CTRL | IP_ISR           | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST 5=CHAN2_INT_ST             |
+| s_axi_CTRL | ctrl_regs_i_1    | 0x10   | 32    | W      | Data signal of ctrl_regs_i       |                                                          |
+| s_axi_CTRL | ctrl_regs_i_2    | 0x14   | 32    | W      | Data signal of ctrl_regs_i       |                                                          |
+| s_axi_CTRL | ctrl_regs_i_3    | 0x18   | 32    | W      | Data signal of ctrl_regs_i       |                                                          |
+| s_axi_CTRL | ctrl_regs_i_4    | 0x1c   | 32    | W      | Data signal of ctrl_regs_i       |                                                          |
+| s_axi_CTRL | ctrl_regs_o_1    | 0x24   | 32    | R      | Data signal of ctrl_regs_o       |                                                          |
+| s_axi_CTRL | ctrl_regs_o_2    | 0x28   | 32    | R      | Data signal of ctrl_regs_o       |                                                          |
+| s_axi_CTRL | ctrl_regs_o_3    | 0x2c   | 32    | R      | Data signal of ctrl_regs_o       |                                                          |
+| s_axi_CTRL | ctrl_regs_o_4    | 0x30   | 32    | R      | Data signal of ctrl_regs_o       |                                                          |
+| s_axi_CTRL | ctrl_regs_o_ctrl | 0x34   | 32    | R      | Control signal of ctrl_regs_o    | 0=ctrl_regs_o_ap_vld                                     |
++------------+------------------+--------+-------+--------+----------------------------------+----------------------------------------------------------+
+
+* AXIS
++------------+---------------+-------+-------+-------+--------+-------+--------+
+| Interface  | Register Mode | TDATA | TKEEP | TLAST | TREADY | TSTRB | TVALID |
++------------+---------------+-------+-------+-------+--------+-------+--------+
+| cur_stream | both          | 8     | 1     | 1     | 1      | 1     | 1      |
+| ref_stream | both          | 8     | 1     | 1     | 1      | 1     | 1      |
+| res_stream | both          | 32    | 4     | 1     | 1      | 4     | 1      |
++------------+---------------+-------+-------+-------+--------+-------+--------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++------------+-----------+---------------------------------------------+
+| Argument   | Direction | Datatype                                    |
++------------+-----------+---------------------------------------------+
+| cur_stream | in        | stream<hls::axis<ap_uint<8>, 0, 0, 0>, 0>&  |
+| ref_stream | in        | stream<hls::axis<ap_uint<8>, 0, 0, 0>, 0>&  |
+| res_stream | out       | stream<hls::axis<ap_uint<32>, 0, 0, 0>, 0>& |
+| ctrl_regs  | inout     | pointer                                     |
++------------+-----------+---------------------------------------------+
+
+* SW-to-HW Mapping
++------------+--------------+-----------+--------------------------------------------+
+| Argument   | HW Interface | HW Type   | HW Info                                    |
++------------+--------------+-----------+--------------------------------------------+
+| cur_stream | cur_stream   | interface |                                            |
+| ref_stream | ref_stream   | interface |                                            |
+| res_stream | res_stream   | interface |                                            |
+| ctrl_regs  | s_axi_CTRL   | register  | name=ctrl_regs_i_1 offset=0x10 range=32    |
+| ctrl_regs  | s_axi_CTRL   | register  | name=ctrl_regs_i_2 offset=0x14 range=32    |
+| ctrl_regs  | s_axi_CTRL   | register  | name=ctrl_regs_i_3 offset=0x18 range=32    |
+| ctrl_regs  | s_axi_CTRL   | register  | name=ctrl_regs_i_4 offset=0x1c range=32    |
+| ctrl_regs  | s_axi_CTRL   | register  | name=ctrl_regs_o_1 offset=0x24 range=32    |
+| ctrl_regs  | s_axi_CTRL   | register  | name=ctrl_regs_o_2 offset=0x28 range=32    |
+| ctrl_regs  | s_axi_CTRL   | register  | name=ctrl_regs_o_3 offset=0x2c range=32    |
+| ctrl_regs  | s_axi_CTRL   | register  | name=ctrl_regs_o_4 offset=0x30 range=32    |
+| ctrl_regs  | s_axi_CTRL   | register  | name=ctrl_regs_o_ctrl offset=0x34 range=32 |
++------------+--------------+-----------+--------------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+  No burst in design
+
+================================================================
+== Bind Op Report
+================================================================
++-------------------------------------------------------------------+-----+--------+------------+-----+--------+---------+
+| Name                                                              | DSP | Pragma | Variable   | Op  | Impl   | Latency |
++-------------------------------------------------------------------+-----+--------+------------+-----+--------+---------+
+| + motion_estimation_top                                           | 0   |        |            |     |        |         |
+|  + motion_estimation_dataflow                                     | 0   |        |            |     |        |         |
+|   + motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5         | 0   |        |            |     |        |         |
+|     by_1_fu_393_p2                                                | -   |        | by_1       | add | fabric | 0       |
+|     bx_1_fu_411_p2                                                | -   |        | bx_1       | add | fabric | 0       |
+|    + load_current_block                                           | 0   |        |            |     |        |         |
+|      add_ln22_fu_366_p2                                           | -   |        | add_ln22   | add | fabric | 0       |
+|      add_ln22_1_fu_392_p2                                         | -   |        | add_ln22_1 | add | fabric | 0       |
+|      add_ln23_fu_450_p2                                           | -   |        | add_ln23   | add | fabric | 0       |
+|    + load_search_window                                           | 0   |        |            |     |        |         |
+|      add_ln8_fu_498_p2                                            | -   |        | add_ln8    | add | fabric | 0       |
+|      add_ln8_1_fu_524_p2                                          | -   |        | add_ln8_1  | add | fabric | 0       |
+|      add_ln9_fu_594_p2                                            | -   |        | add_ln9    | add | fabric | 0       |
+|    + full_search                                                  | 0   |        |            |     |        |         |
+|      mv_x_fu_287_p2                                               | -   |        | mv_x       | add | fabric | 0       |
+|      mv_y_1_fu_293_p2                                             | -   |        | mv_y_1     | add | fabric | 0       |
+|     + compute_block_sad                                           | 0   |        |            |     |        |         |
+|       tmp1_fu_200_p2                                              | -   |        | tmp1       | add | fabric | 0       |
+|      + compute_block_sad_Pipeline_VITIS_LOOP_38_1_VITIS_LOOP_39_2 | 0   |        |            |     |        |         |
+|        add_ln38_fu_721_p2                                         | -   |        | add_ln38   | add | fabric | 0       |
+|        add_ln38_1_fu_733_p2                                       | -   |        | add_ln38_1 | add | fabric | 0       |
+|        add_ln38_2_fu_780_p2                                       | -   |        | add_ln38_2 | add | fabric | 0       |
+|        tmp_1_fu_858_p33                                           | -   |        | add_ln41   | add | fabric | 0       |
+|        diff_fu_972_p2                                             | -   |        | diff       | sub | fabric | 0       |
+|        abs_diff_V_fu_988_p2                                       | -   |        | abs_diff_V | sub | fabric | 0       |
+|        add_ln885_fu_1004_p2                                       | -   |        | add_ln885  | add | fabric | 0       |
+|        add_ln39_fu_814_p2                                         | -   |        | add_ln39   | add | fabric | 0       |
++-------------------------------------------------------------------+-----+--------+------------+-----+--------+---------+
+
+
+================================================================
+== Bind Storage Report
+================================================================
++-----------------------------------------------------------+------+------+--------+-----------------+---------+------+---------+
+| Name                                                      | BRAM | URAM | Pragma | Variable        | Storage | Impl | Latency |
++-----------------------------------------------------------+------+------+--------+-----------------+---------+------+---------+
+| + motion_estimation_top                                   | 0    | 0    |        |                 |         |      |         |
+|  + motion_estimation_dataflow                             | 0    | 0    |        |                 |         |      |         |
+|   + motion_estimation_dataflow_Loop_VITIS_LOOP_85_1_proc5 | 0    | 0    |        |                 |         |      |         |
+|     cur_block_V_U                                         | -    | -    |        | cur_block_V     | ram_1p  | auto | 1       |
+|     cur_block_V_1_U                                       | -    | -    |        | cur_block_V_1   | ram_1p  | auto | 1       |
+|     cur_block_V_2_U                                       | -    | -    |        | cur_block_V_2   | ram_1p  | auto | 1       |
+|     cur_block_V_3_U                                       | -    | -    |        | cur_block_V_3   | ram_1p  | auto | 1       |
+|     cur_block_V_4_U                                       | -    | -    |        | cur_block_V_4   | ram_1p  | auto | 1       |
+|     cur_block_V_5_U                                       | -    | -    |        | cur_block_V_5   | ram_1p  | auto | 1       |
+|     cur_block_V_6_U                                       | -    | -    |        | cur_block_V_6   | ram_1p  | auto | 1       |
+|     cur_block_V_7_U                                       | -    | -    |        | cur_block_V_7   | ram_1p  | auto | 1       |
+|     cur_block_V_8_U                                       | -    | -    |        | cur_block_V_8   | ram_1p  | auto | 1       |
+|     cur_block_V_9_U                                       | -    | -    |        | cur_block_V_9   | ram_1p  | auto | 1       |
+|     cur_block_V_10_U                                      | -    | -    |        | cur_block_V_10  | ram_1p  | auto | 1       |
+|     cur_block_V_11_U                                      | -    | -    |        | cur_block_V_11  | ram_1p  | auto | 1       |
+|     cur_block_V_12_U                                      | -    | -    |        | cur_block_V_12  | ram_1p  | auto | 1       |
+|     cur_block_V_13_U                                      | -    | -    |        | cur_block_V_13  | ram_1p  | auto | 1       |
+|     cur_block_V_14_U                                      | -    | -    |        | cur_block_V_14  | ram_1p  | auto | 1       |
+|     cur_block_V_15_U                                      | -    | -    |        | cur_block_V_15  | ram_1p  | auto | 1       |
+|     ref_window_V_U                                        | -    | -    |        | ref_window_V    | ram_1p  | auto | 1       |
+|     ref_window_V_1_U                                      | -    | -    |        | ref_window_V_1  | ram_1p  | auto | 1       |
+|     ref_window_V_2_U                                      | -    | -    |        | ref_window_V_2  | ram_1p  | auto | 1       |
+|     ref_window_V_3_U                                      | -    | -    |        | ref_window_V_3  | ram_1p  | auto | 1       |
+|     ref_window_V_4_U                                      | -    | -    |        | ref_window_V_4  | ram_1p  | auto | 1       |
+|     ref_window_V_5_U                                      | -    | -    |        | ref_window_V_5  | ram_1p  | auto | 1       |
+|     ref_window_V_6_U                                      | -    | -    |        | ref_window_V_6  | ram_1p  | auto | 1       |
+|     ref_window_V_7_U                                      | -    | -    |        | ref_window_V_7  | ram_1p  | auto | 1       |
+|     ref_window_V_8_U                                      | -    | -    |        | ref_window_V_8  | ram_1p  | auto | 1       |
+|     ref_window_V_9_U                                      | -    | -    |        | ref_window_V_9  | ram_1p  | auto | 1       |
+|     ref_window_V_10_U                                     | -    | -    |        | ref_window_V_10 | ram_1p  | auto | 1       |
+|     ref_window_V_11_U                                     | -    | -    |        | ref_window_V_11 | ram_1p  | auto | 1       |
+|     ref_window_V_12_U                                     | -    | -    |        | ref_window_V_12 | ram_1p  | auto | 1       |
+|     ref_window_V_13_U                                     | -    | -    |        | ref_window_V_13 | ram_1p  | auto | 1       |
+|     ref_window_V_14_U                                     | -    | -    |        | ref_window_V_14 | ram_1p  | auto | 1       |
+|     ref_window_V_15_U                                     | -    | -    |        | ref_window_V_15 | ram_1p  | auto | 1       |
+|     ref_window_V_16_U                                     | -    | -    |        | ref_window_V_16 | ram_1p  | auto | 1       |
+|     ref_window_V_17_U                                     | -    | -    |        | ref_window_V_17 | ram_1p  | auto | 1       |
+|     ref_window_V_18_U                                     | -    | -    |        | ref_window_V_18 | ram_1p  | auto | 1       |
+|     ref_window_V_19_U                                     | -    | -    |        | ref_window_V_19 | ram_1p  | auto | 1       |
+|     ref_window_V_20_U                                     | -    | -    |        | ref_window_V_20 | ram_1p  | auto | 1       |
+|     ref_window_V_21_U                                     | -    | -    |        | ref_window_V_21 | ram_1p  | auto | 1       |
+|     ref_window_V_22_U                                     | -    | -    |        | ref_window_V_22 | ram_1p  | auto | 1       |
+|     ref_window_V_23_U                                     | -    | -    |        | ref_window_V_23 | ram_1p  | auto | 1       |
++-----------------------------------------------------------+------+------+--------+-----------------+---------+------+---------+
+
+
+================================================================
+== User Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+--------------------------------------+--------------------------------------------------------------------+
+| Type            | Options                              | Location                                                           |
++-----------------+--------------------------------------+--------------------------------------------------------------------+
+| inline          | off                                  | motion_estimation.cpp:7 in load_search_window                      |
+| pipeline        | II=1                                 | motion_estimation.cpp:10 in load_search_window                     |
+| inline          | off                                  | motion_estimation.cpp:21 in load_current_block                     |
+| pipeline        | II=1                                 | motion_estimation.cpp:24 in load_current_block                     |
+| inline          | off                                  | motion_estimation.cpp:36 in compute_block_sad                      |
+| pipeline        | II=1                                 | motion_estimation.cpp:40 in compute_block_sad                      |
+| inline          | off                                  | motion_estimation.cpp:56 in full_search                            |
+| loop_flatten    | off                                  | motion_estimation.cpp:63 in full_search                            |
+| dataflow        |                                      | motion_estimation.cpp:83 in motion_estimation_dataflow             |
+| array_partition | variable=cur_block complete dim=2    | motion_estimation.cpp:89 in motion_estimation_dataflow, cur_block  |
+| array_partition | variable=ref_window complete dim=2   | motion_estimation.cpp:90 in motion_estimation_dataflow, ref_window |
+| interface       | axis port=cur_stream                 | motion_estimation.cpp:116 in motion_estimation_top, cur_stream     |
+| interface       | axis port=ref_stream                 | motion_estimation.cpp:117 in motion_estimation_top, ref_stream     |
+| interface       | axis port=res_stream                 | motion_estimation.cpp:118 in motion_estimation_top, res_stream     |
+| interface       | s_axilite port=ctrl_regs bundle=CTRL | motion_estimation.cpp:119 in motion_estimation_top, ctrl_regs      |
+| interface       | s_axilite port=return bundle=CTRL    | motion_estimation.cpp:120 in motion_estimation_top, return         |
++-----------------+--------------------------------------+--------------------------------------------------------------------+
+
+

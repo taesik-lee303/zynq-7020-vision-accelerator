@@ -1,0 +1,178 @@
+#include <stdio.h>
+#include "xparameters.h"
+#include "xil_io.h"
+#include "xil_printf.h"
+#include "xaxidma.h"
+#include <string.h>
+
+// ================================================
+// Motion Estimation Control Base Address
+// ================================================
+#define ME_BASE   XPAR_MOTION_ESTIMATION_TOP_1_S_AXI_CTRL_BASEADDR
+
+#define REG_START    (ME_BASE + 0x00)
+#define REG_DONE     (ME_BASE + 0x04)
+#define REG_BLK_CNT  (ME_BASE + 0x08)
+
+
+// ================================================
+// Replace the missing DMA register offsets
+// ================================================
+#define MM2S_SR_OFFSET   0x04
+#define S2MM_SR_OFFSET   0x34
+
+
+// ================================================
+// DMA IDs
+// ================================================
+#define DMA_CUR_ID   XPAR_AXI_DMA_CUR_DEVICE_ID
+#define DMA_REF_ID   XPAR_AXI_DMA_REF_DEVICE_ID
+#define DMA_OUT_ID   XPAR_AXI_DMA_OUT_DEVICE_ID
+
+
+// ================================================
+// Image sizes
+// ================================================
+#define IMG_W 320
+#define IMG_H 240
+#define PIXELS (IMG_W * IMG_H)
+
+#define OUT_BLOCKS 300
+#define OUT_SIZE   (OUT_BLOCKS * 4)
+
+
+// ================================================
+// Buffers
+// ================================================
+static uint8_t cur_data[PIXELS];
+static uint8_t ref_data[PIXELS];
+static uint32_t result_buf[OUT_BLOCKS];
+
+XAxiDma DmaCur, DmaRef, DmaOut;
+
+
+// ================================================
+// DMA Status Debug Print
+// ================================================
+void print_dma_status(XAxiDma *dma, const char *name)
+{
+    u32 mm2s_sr = XAxiDma_ReadReg(dma->RegBase, MM2S_SR_OFFSET);
+    u32 s2mm_sr = XAxiDma_ReadReg(dma->RegBase, S2MM_SR_OFFSET);
+
+    xil_printf("\n[%s]\n", name);
+    xil_printf("  MM2S_SR = 0x%08X\n", mm2s_sr);
+    xil_printf("  S2MM_SR = 0x%08X\n", s2mm_sr);
+
+    if (mm2s_sr & 0x4000) xil_printf("  MM2S ERROR!\n");
+    if (s2mm_sr & 0x4000) xil_printf("  S2MM ERROR!\n");
+}
+
+
+// ================================================
+// DMA Init
+// ================================================
+int init_dma(XAxiDma *dma, int id)
+{
+    XAxiDma_Config *cfg = XAxiDma_LookupConfig(id);
+    if (!cfg)
+        return XST_FAILURE;
+
+    if (XAxiDma_CfgInitialize(dma, cfg) != XST_SUCCESS)
+        return XST_FAILURE;
+
+    XAxiDma_Reset(dma);
+    while (!XAxiDma_ResetIsDone(dma));
+
+    return XST_SUCCESS;
+}
+
+
+// ================================================
+// MAIN
+// ================================================
+int main()
+{
+    xil_printf("\n==== Motion Estimation 320p DMA START ====\n");
+
+    // Fill dummy frames
+    for (int i = 0; i < PIXELS; i++) {
+        cur_data[i] = 100;
+        ref_data[i] = 120;
+    }
+
+    // -----------------------
+    // Initialize DMA
+    // -----------------------
+    if (init_dma(&DmaCur, DMA_CUR_ID)) { xil_printf("CUR DMA init failed\n"); return -1; }
+    if (init_dma(&DmaRef, DMA_REF_ID)) { xil_printf("REF DMA init failed\n"); return -1; }
+    if (init_dma(&DmaOut, DMA_OUT_ID)) { xil_printf("OUT DMA init failed\n"); return -1; }
+
+    xil_printf("DMA init complete.\n");
+
+    print_dma_status(&DmaCur, "DMA_CUR initial");
+    print_dma_status(&DmaRef, "DMA_REF initial");
+    print_dma_status(&DmaOut, "DMA_OUT initial");
+
+
+    // -----------------------
+    // OUT DMA (S2MM)
+    // -----------------------
+    if (XAxiDma_SimpleTransfer(&DmaOut, (UINTPTR)result_buf, OUT_SIZE, XAXIDMA_DEVICE_TO_DMA)) {
+        xil_printf("OUT S2MM FAILED\n");
+        return -1;
+    }
+
+    // -----------------------
+    // CUR DMA (MM2S)
+    // -----------------------
+    if (XAxiDma_SimpleTransfer(&DmaCur, (UINTPTR)cur_data, PIXELS, XAXIDMA_DMA_TO_DEVICE)) {
+        xil_printf("CUR MM2S FAILED\n");
+        return -1;
+    }
+
+    // -----------------------
+    // REF DMA (MM2S)
+    // -----------------------
+    if (XAxiDma_SimpleTransfer(&DmaRef, (UINTPTR)ref_data, PIXELS, XAXIDMA_DMA_TO_DEVICE)) {
+        xil_printf("REF MM2S FAILED\n");
+        return -1;
+    }
+
+    xil_printf("All MM2S + S2MM Started.\n");
+
+    print_dma_status(&DmaCur, "DMA_CUR running");
+    print_dma_status(&DmaRef, "DMA_REF running");
+    print_dma_status(&DmaOut, "DMA_OUT running");
+
+
+    // -----------------------
+    // Start ME IP
+    // -----------------------
+    Xil_Out32(REG_START, 1);
+    xil_printf("ME Running...\n");
+
+    // -----------------------
+    // Wait done
+    // -----------------------
+    while ((Xil_In32(REG_DONE) & 1) == 0) {
+        // Optional: check DMA status during wait
+    }
+
+    xil_printf("ME DONE!\n\n");
+
+    print_dma_status(&DmaCur, "DMA_CUR final");
+    print_dma_status(&DmaRef, "DMA_REF final");
+    print_dma_status(&DmaOut, "DMA_OUT final");
+
+
+    // -----------------------
+    // Print some results
+    // -----------------------
+    xil_printf("Block Count = %d\n", Xil_In32(REG_BLK_CNT));
+
+    for (int i = 0; i < 10; i++) {
+        xil_printf("Result[%d] = 0x%08X\n", i, result_buf[i]);
+    }
+
+    return 0;
+}

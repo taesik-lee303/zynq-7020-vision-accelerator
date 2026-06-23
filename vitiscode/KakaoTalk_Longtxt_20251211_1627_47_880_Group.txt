@@ -1,0 +1,45 @@
+16:24:40 INFO   : Connected to target on host '127.0.0.1' and port '3121'.
+16:24:40 INFO   : Jtag cable 'Digilent JTAG-HS2 210249A2FBA9' is selected.
+16:24:40 INFO   : 'jtag frequency' command is executed.
+16:24:40 INFO   : Context for 'APU' is selected.
+16:24:40 INFO   : System reset is completed.
+16:24:43 INFO   : 'after 3000' command is executed.
+16:24:44 INFO   : 'targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS2 210249A2FBA9" && level==0 && jtag_device_ctx=="jsn-JTAG-HS2-210249A2FBA9-23727093-0"}' command is executed.
+16:24:47 INFO   : Device configured successfully with "D:/Xlinx2021/motion_estimation_ip/motion/_ide/bitstream/design_1_wrapper.bit"
+16:24:47 INFO   : Context for 'APU' is selected.
+16:24:47 INFO   : Hardware design and registers information is loaded from 'D:/Xlinx2021/motion_estimation_ip/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa'.
+16:24:47 INFO   : 'configparams force-mem-access 1' command is executed.
+16:24:47 INFO   : Context for 'APU' is selected.
+16:24:47 INFO   : Sourcing of 'D:/Xlinx2021/motion_estimation_ip/motion/_ide/psinit/ps7_init.tcl' is done.
+16:24:48 INFO   : 'ps7_init' command is executed.
+16:24:48 INFO   : 'ps7_post_config' command is executed.
+16:24:48 INFO   : Context for processor 'ps7_cortexa9_0' is selected.
+16:24:49 INFO   : The application 'D:/Xlinx2021/motion_estimation_ip/motion/Debug/motion.elf' is downloaded to processor 'ps7_cortexa9_0'.
+16:24:49 INFO   : 'configparams force-mem-access 0' command is executed.
+16:24:49 INFO   : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -nocase -filter {name =~"APU*"}
+rst -system
+after 3000
+targets -set -filter {jtag_cable_name =~ "Digilent JTAG-HS2 210249A2FBA9" && level==0 && jtag_device_ctx=="jsn-JTAG-HS2-210249A2FBA9-23727093-0"}
+fpga -file D:/Xlinx2021/motion_estimation_ip/motion/_ide/bitstream/design_1_wrapper.bit
+targets -set -nocase -filter {name =~"APU*"}
+loadhw -hw D:/Xlinx2021/motion_estimation_ip/design_1_wrapper/export/design_1_wrapper/hw/design_1_wrapper.xsa -mem-ranges [list {0x40000000 0xbfffffff}] -regs
+configparams force-mem-access 1
+targets -set -nocase -filter {name =~"APU*"}
+source D:/Xlinx2021/motion_estimation_ip/motion/_ide/psinit/ps7_init.tcl
+ps7_init
+ps7_post_config
+targets -set -nocase -filter {name =~ "*A9*#0"}
+dow D:/Xlinx2021/motion_estimation_ip/motion/Debug/motion.elf
+configparams force-mem-access 0
+----------------End of Script----------------
+
+16:24:49 INFO   : Context for processor 'ps7_cortexa9_0' is selected.
+16:24:49 INFO   : 'con' command is executed.
+16:24:49 INFO   : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*A9*#0"}
+con
+----------------End of Script----------------
+
+16:24:49 INFO   : Launch script is exported to file 'D:\Xlinx2021\motion_estimation_ip\motion_system\_ide\scripts\systemdebugger_motion_system_standalone.tcl'

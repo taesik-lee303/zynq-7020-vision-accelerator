@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<autopilotfilemapping:AutoPilotFileMapping xmlns:autopilotfilemapping="www.autoesl.com/autopilotfilemapping">
+  <source>
+    <originFiles name="motion_estimation.cpp" path="C:\embedded_team_project\motion_estimation_ip\motion_estimation_hls\motion_estimation.cpp"/>
+    <originFiles name="motion_estimation.hpp" path="C:\embedded_team_project\motion_estimation_ip\motion_estimation_hls\motion_estimation.hpp"/>
+  </source>
+  <testbench>
+    <originFiles name="motion_estimation_tb.cpp" path="C:\embedded_team_project\motion_estimation_ip\motion_estimation_hls\motion_estimation_tb.cpp"/>
+  </testbench>
+</autopilotfilemapping:AutoPilotFileMapping>

@@ -1,0 +1,4 @@
+numpy>=1.19.0
+Pillow>=8.0.0
+pyserial>=3.5
+

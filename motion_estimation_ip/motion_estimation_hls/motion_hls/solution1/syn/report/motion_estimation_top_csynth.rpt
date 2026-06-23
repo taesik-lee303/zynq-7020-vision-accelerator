@@ -1,0 +1,177 @@
+
+
+================================================================
+== Vitis HLS Report for 'motion_estimation_top'
+================================================================
+* Date:           Wed Dec 17 17:33:37 2025
+
+* Version:        2021.2 (Build 3367213 on Tue Oct 19 02:48:09 MDT 2021)
+* Project:        motion_hls
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.139 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+---------+---------+
+    |  Latency (cycles) |   Latency (absolute)  |    Interval   | Pipeline|
+    |   min   |   max   |    min    |    max    | min |   max   |   Type  |
+    +---------+---------+-----------+-----------+-----+---------+---------+
+    |        2|  6595535|  20.000 ns|  65.955 ms|    3|  6595536|       no|
+    +---------+---------+-----------+-----------+-----+---------+---------+
+
+    + Detail: 
+        * Instance: 
+        +--------------------------------------+----------------------------+---------+---------+-----------+-----------+---------+---------+----------+
+        |                                      |                            |  Latency (cycles) |   Latency (absolute)  |      Interval     | Pipeline |
+        |               Instance               |           Module           |   min   |   max   |    min    |    max    |   min   |   max   |   Type   |
+        +--------------------------------------+----------------------------+---------+---------+-----------+-----------+---------+---------+----------+
+        |grp_motion_estimation_dataflow_fu_88  |motion_estimation_dataflow  |  6595532|  6595532|  65.955 ms|  65.955 ms|  6595533|  6595533|  dataflow|
+        +--------------------------------------+----------------------------+---------+---------+-----------+-----------+---------+---------+----------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    134|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        0|    -|    1190|   3250|    0|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|     57|    -|
+|Register         |        -|    -|       8|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|    1198|   3441|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|       1|      6|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +--------------------------------------+----------------------------+---------+----+-----+------+-----+
+    |               Instance               |           Module           | BRAM_18K| DSP|  FF |  LUT | URAM|
+    +--------------------------------------+----------------------------+---------+----+-----+------+-----+
+    |CTRL_s_axi_U                          |CTRL_s_axi                  |        0|   0|  311|   554|    0|
+    |grp_motion_estimation_dataflow_fu_88  |motion_estimation_dataflow  |        0|   0|  879|  2696|    0|
+    +--------------------------------------+----------------------------+---------+----+-----+------+-----+
+    |Total                                 |                            |        0|   0| 1190|  3250|    0|
+    +--------------------------------------+----------------------------+---------+----+-----+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------------------------------------+----------+----+---+-----+------------+------------+
+    |                      Variable Name                     | Operation| DSP| FF| LUT | Bitwidth P0| Bitwidth P1|
+    +--------------------------------------------------------+----------+----+---+-----+------------+------------+
+    |grp_motion_estimation_dataflow_fu_88_res_stream_TREADY  |       and|   0|  0|    2|           1|           1|
+    |ap_sync_grp_motion_estimation_dataflow_fu_88_ap_done    |        or|   0|  0|    2|           1|           1|
+    |ap_sync_grp_motion_estimation_dataflow_fu_88_ap_ready   |        or|   0|  0|    2|           1|           1|
+    |or_ln358_fu_159_p2                                      |        or|   0|  0|  128|          97|         128|
+    +--------------------------------------------------------+----------+----+---+-----+------------+------------+
+    |Total                                                   |          |   0|  0|  134|         100|         131|
+    +--------------------------------------------------------+----------+----+---+-----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------------+----+-----------+-----+-----------+
+    |              Name              | LUT| Input Size| Bits| Total Bits|
+    +--------------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                       |  25|          5|    1|          5|
+    |ctrl_regs_o                     |  14|          3|  128|        384|
+    |cur_stream_TREADY_int_regslice  |   9|          2|    1|          2|
+    |ref_stream_TREADY_int_regslice  |   9|          2|    1|          2|
+    +--------------------------------+----+-----------+-----+-----------+
+    |Total                           |  57|         12|  131|        393|
+    +--------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-----------------------------------------------------------+---+----+-----+-----------+
+    |                            Name                           | FF| LUT| Bits| Const Bits|
+    +-----------------------------------------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                                                  |  4|   0|    4|          0|
+    |ap_sync_reg_grp_motion_estimation_dataflow_fu_88_ap_done   |  1|   0|    1|          0|
+    |ap_sync_reg_grp_motion_estimation_dataflow_fu_88_ap_ready  |  1|   0|    1|          0|
+    |grp_motion_estimation_dataflow_fu_88_ap_start_reg          |  1|   0|    1|          0|
+    |start_flag_reg_166                                         |  1|   0|    1|          0|
+    +-----------------------------------------------------------+---+----+-----+-----------+
+    |Total                                                      |  8|   0|    8|          0|
+    +-----------------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------+-----+-----+------------+-----------------------+--------------+
+|      RTL Ports     | Dir | Bits|  Protocol  |     Source Object     |    C Type    |
++--------------------+-----+-----+------------+-----------------------+--------------+
+|s_axi_CTRL_AWVALID  |   in|    1|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_AWREADY  |  out|    1|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_AWADDR   |   in|    6|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_WVALID   |   in|    1|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_WREADY   |  out|    1|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_WDATA    |   in|   32|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_WSTRB    |   in|    4|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_ARVALID  |   in|    1|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_ARREADY  |  out|    1|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_ARADDR   |   in|    6|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_RVALID   |  out|    1|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_RREADY   |   in|    1|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_RDATA    |  out|   32|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_RRESP    |  out|    2|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_BVALID   |  out|    1|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_BREADY   |   in|    1|       s_axi|                   CTRL|        scalar|
+|s_axi_CTRL_BRESP    |  out|    2|       s_axi|                   CTRL|        scalar|
+|ap_local_block      |  out|    1|  ap_ctrl_hs|  motion_estimation_top|  return value|
+|ap_clk              |   in|    1|  ap_ctrl_hs|  motion_estimation_top|  return value|
+|ap_rst_n            |   in|    1|  ap_ctrl_hs|  motion_estimation_top|  return value|
+|interrupt           |  out|    1|  ap_ctrl_hs|  motion_estimation_top|  return value|
+|cur_stream_TDATA    |   in|    8|        axis|    cur_stream_V_data_V|       pointer|
+|cur_stream_TVALID   |   in|    1|        axis|    cur_stream_V_last_V|       pointer|
+|cur_stream_TREADY   |  out|    1|        axis|    cur_stream_V_last_V|       pointer|
+|cur_stream_TLAST    |   in|    1|        axis|    cur_stream_V_last_V|       pointer|
+|cur_stream_TKEEP    |   in|    1|        axis|    cur_stream_V_keep_V|       pointer|
+|cur_stream_TSTRB    |   in|    1|        axis|    cur_stream_V_strb_V|       pointer|
+|ref_stream_TDATA    |   in|    8|        axis|    ref_stream_V_data_V|       pointer|
+|ref_stream_TVALID   |   in|    1|        axis|    ref_stream_V_last_V|       pointer|
+|ref_stream_TREADY   |  out|    1|        axis|    ref_stream_V_last_V|       pointer|
+|ref_stream_TLAST    |   in|    1|        axis|    ref_stream_V_last_V|       pointer|
+|ref_stream_TKEEP    |   in|    1|        axis|    ref_stream_V_keep_V|       pointer|
+|ref_stream_TSTRB    |   in|    1|        axis|    ref_stream_V_strb_V|       pointer|
+|res_stream_TDATA    |  out|   32|        axis|    res_stream_V_data_V|       pointer|
+|res_stream_TVALID   |  out|    1|        axis|    res_stream_V_last_V|       pointer|
+|res_stream_TREADY   |   in|    1|        axis|    res_stream_V_last_V|       pointer|
+|res_stream_TLAST    |  out|    1|        axis|    res_stream_V_last_V|       pointer|
+|res_stream_TKEEP    |  out|    4|        axis|    res_stream_V_keep_V|       pointer|
+|res_stream_TSTRB    |  out|    4|        axis|    res_stream_V_strb_V|       pointer|
++--------------------+-----+-----+------------+-----------------------+--------------+
+

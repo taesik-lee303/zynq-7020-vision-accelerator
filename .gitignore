@@ -1,0 +1,19 @@
+# Xilinx Vivado & HLS Ignore List
+*.log
+*.jou
+*.sdb
+*.zip
+.autopilot/
+sim/
+impl/
+csim/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+
+# OS generated files
+.DS_Store
+Thumbs.db
