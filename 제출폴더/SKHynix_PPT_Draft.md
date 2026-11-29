@@ -1,75 +1,22 @@
-# [페이지 제목]
-[프로젝트 2] Zynq-7020 기반 실시간 영상처리 H/W-S/W 통합 검증
+# Zynq-7020 영상 복원 가속기 — 발표 요약
 
-<br>
+기존 파일명은 외부 링크 호환을 위해 유지합니다. 특정 기업의 제출용 표현보다 프로젝트의 구현 범위와 검증 근거를 중심으로 정리했습니다.
 
-<table style="width:100%; border:none;">
-<tr style="border:none; vertical-align:top;">
+## 목표와 담당
 
-<!-- 왼쪽 영역 -->
-<td style="width:45%; padding: 20px; border-right: 2px solid #eaecef;">
-<h3 style="color:#E0163D; margin-top:0;">📋 SK하이닉스 필수 기재 항목</h3>
+Motion Estimation 및 신경망 복원 IP를 PS/PL에 연결하는 임베디드 시스템 팀 프로젝트입니다. 이태식은 PL 블록 디자인, HLS IP 연동 및 PS/PL 데이터 경로 통합을 중심으로 담당하고, PS 소프트웨어와 CNN 학습 담당 팀원과 협업했습니다.
 
-**▪ 연구 주제**
-> ARM 프로세서와 FPGA 연동을 통한 하드웨어 가속 시스템 설계 (Motion Estimation & FINN NPU)
+## 설명할 문제 해결 과정
 
-**▪ 연구 목적**
-> AXI4-Lite 인터페이스 아키텍처 최적화 및 시스템 레벨 통신 병목 해결
+1. 데이터 경로를 PS 버퍼 → DMA → 연산 IP → 수신 버퍼로 나눠 확인
+2. 클럭·리셋·주소 맵과 DMA/IP 상태를 대조
+3. 전송 길이, 캐시 처리, 완료 신호 및 대기 조건 검토
+4. 출력 이미지와 실행 로그를 비교하여 단계별 동작 확인
 
-**▪ 나의 역할**
-> - H/W 아키텍처 설계 (HLS를 통한 IP 모듈화)
-> - 레지스터 맵 오프셋 주소 분석 (`csynth.xml` 기반 분석)
-> - 캐시 동기화 로직 디버깅 (`Xil_DCacheFlushRange` 및 Invalidate 적용)
+## 자료 해석
 
-**▪ 주요 성과**
-> - **치명적 타임아웃 오류 완벽 해결**: DMA MM2S 대기 로직 및 레지스터 오프셋 수정으로 안정성 확보
-> - **최고 학점 A+ 취득**
-> - **25,750배 속도 향상 달성**: ARM 코어 단독 대비 압도적인 하드웨어 가속 성능 입증
+기존 결과 이미지는 보관되어 있지만, 이번 정리에서 보드를 재실행하지는 않았습니다. 동일 조건의 CPU/FPGA 측정 근거가 연결되지 않은 가속 배수, 에러율 0%, 안정성 100%는 발표 성과에서 제외합니다. 실시간 처리는 목표와 실측 성과를 구분해 설명합니다.
 
-</td>
-
-<!-- 오른쪽 영역 -->
-<td style="width:55%; padding: 20px;">
-<h3 style="color:#0055A4; margin-top:0;">📊 증빙 자료 (문제 해결 도식화)</h3>
-
-#### 💡 Troubleshooting Process (H/W-S/W 통신 병목 및 오동작 해결)
-
-문제가 발생했을 때 단순 코드 수정에 그치지 않고, 시스템 레벨에서 원인을 추적하여 본질적인 통신 오류를 해결했습니다.
-
-```mermaid
-flowchart TD
-    A([🚨 1. 에러 발생]):::error --> B[🔍 2. 패킷 및 상태 분석]:::analyze
-    B --> C[⚙️ 3. 레지스터 오프셋 수정]:::fix
-    C --> D[🔄 4. Cache 동기화]:::sync
-    D --> E([🚀 5. 수율 및 속도 극대화]):::success
-
-    %% 단계별 상세 내용
-    A_desc["- DMA 전송 전 IP 시작으로 인한 오동작<br>- 지속적인 FINN NPU 타임아웃 발생"]
-    B_desc["- UART 디버그 로그로 DMA SR / AP_CTRL 확인<br>- S2MM 완료, MM2S 미완료 상태 파악"]
-    C_desc["- csynth.xml 문서 분석 수행<br>- block_count 오프셋 수정 (0x14 ➔ 0x18)"]
-    D_desc["- Xil_DCacheFlushRange 적용<br>- Xil_DCacheInvalidateRange 적용"]
-    E_desc["- 시스템 안정성 100% 달성<br>- ARM 대비 25,750배 가속 성능 증명"]
-
-    A -.-> A_desc:::detail
-    B -.-> B_desc:::detail
-    C -.-> C_desc:::detail
-    D -.-> D_desc:::detail
-    E -.-> E_desc:::detail
-
-    %% 스타일 정의
-    classDef error fill:#ffe5e5,stroke:#ff4d4f,stroke-width:2px,color:#cf1322,font-weight:bold
-    classDef analyze fill:#e6f7ff,stroke:#1890ff,stroke-width:2px,color:#096dd9,font-weight:bold
-    classDef fix fill:#fff0f6,stroke:#eb2f96,stroke-width:2px,color:#c41d7f,font-weight:bold
-    classDef sync fill:#f6ffed,stroke:#52c41a,stroke-width:2px,color:#389e0d,font-weight:bold
-    classDef success fill:#fffbe6,stroke:#faad14,stroke-width:2px,color:#d46b08,font-weight:bold
-    classDef detail fill:#fafafa,stroke:#d9d9d9,stroke-width:1px,color:#595959,text-align:left,font-size:13px
-```
-
-</td>
-</tr>
-</table>
-
-<br>
-
-> [!TIP]
-> **디자인 팁 적용**: SK하이닉스의 인재상이나 지원 직무(설계/검증)에 맞춰 **'문서(csynth.xml) 분석 능력'**과 **'시스템 레벨(Cache, DMA, IP)의 통합 디버깅 역량'**이 돋보이도록 도식화에 구체적인 키워드(`0x14 ➔ 0x18`, `Xil_DCacheFlushRange`)를 포함하여 작성했습니다.
+- [프로젝트 개요](../README.md)
+- [DMA·레지스터 설명 정정](../docs/DEBUGGING.md)
+- [재현에 필요한 자료](../docs/REPRODUCIBILITY.md)
